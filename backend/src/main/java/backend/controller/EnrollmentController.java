@@ -1,4 +1,3 @@
-
 // Location: src/main/java/com/example/transactiondemo/controller/EnrollmentController.java
 package backend.controller;
 
@@ -24,12 +23,12 @@ public class EnrollmentController {
         try {
             Map<String, Object> result = enrollmentService.enrollStudent(request);
             return ResponseEntity.ok(result);
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.status(409)
+                    .body(Map.of("error", e.getMessage()));
         } catch (Exception e) {
             return ResponseEntity.status(500)
-                    .body(Map.of(
-                        "error", "Transaction rolled back!",
-                        "reason", e.getMessage()
-                    ));
+                    .body(Map.of("error", "Transaction failed. All changes rolled back.", "reason", e.getMessage()));
         }
     }
 
